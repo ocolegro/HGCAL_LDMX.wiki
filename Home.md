@@ -85,7 +85,7 @@ repository, you can upload your local changes to your fork's master branch:  <br
 ## Event Generation:
 To run a N jobs on lxplus with output to a local directory, one may simply call:
 
-for i in 'seq 0 N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
+`for i in 'seq 0 N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done`
 
 To submit to an eos space one needs to replace -o by -e '/store/YOUR_EOS_DIR'
 
@@ -98,8 +98,8 @@ The default option for the  -m is 1.  This constructs a .1 radiation length W ta
 Analysis scripts are currently ran out of the folders userlib and analysis.  I originally had some issues making scripts in the analysis folder, so I have temporarily been making my analysis scripts in the userlib folder.
 To digitize generated events, one simply needs to cd into userlib and call:
 
-for i in 'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
+`for i in `'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done `
 
 I have also written a script that allows one to call out to any general analysis script that has been compiled in the userlib.  The caveat here is that the provided only requires a generated event file as input.  These jobs may be submitted via: 
 
-for i in 'seq 0 N'; do python submitAnalyze.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 -m 'YOUR_COMPILED_MACRO'; done
+`for i in 'seq 0 N'; do python submitAnalyze.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' -m 'YOUR_COMPILED_MACRO'; done `
