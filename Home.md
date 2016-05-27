@@ -30,8 +30,14 @@ You should already have a github account and have git set up correctly.
 convention. You can give it whatever alias you want. However we'll always use "upstream" in this wiki.)
    * At any time, to checkout the "master" ("HEAD") branch of your fork, you can use:  <br />
      `git checkout origin/master`
+2. In order to sync your fork with the remote repository, run:  <br />
+   * For the master branch of the upstream repository: <br />
+     `git pull upstream master`
+   * Then, push any changes to your fork:  <br />
+      * If you're working with your master branch: <br />
+        `git push origin master`
 
-5. Making and committing changes to the code
+3. Making and committing changes to the code
    * If you make any changes to files and want to commit them to your fork, you can 
 first check the status of your local files using:  <br />
      `git status`
@@ -58,24 +64,16 @@ first check the status of your local files using:  <br />
       * If you want to skip the intermediate steps: <br />
          * For the master branch, you can do `git fetch upstream` and `git merge upstream/master` together using <br />
            `git pull upstream master`
-         * For the 74X branch, do <br />
-           `git fetch upstream` <br />
-           followed by <br />
-           `git merge upstream/74X`
+
       * Having merged changes in the central remote repository with your local 
 repository, you can upload your local changes to your fork's master branch:  <br />
         `git push origin master`
-6. Propagating your changes to the central repository
+4. Propagating your changes to the central repository
    * You can now generate a "pull" request to have your changes merged into the 
      central remote repository by going to the url of your fork, looking for the "Pull 
      Requests" button, and generating a "New Pull Request". Describe what you've 
      changed and add any comments you'd like.
-2. In order to sync your fork with the remote repository, run:  <br />
-   * For the master branch of the upstream repository: <br />
-     `git pull upstream master`
-   * Then, push any changes to your fork:  <br />
-      * If you're working with your master branch: <br />
-        `git push origin master`
+
 
 #### Set up your release area:
 * For the master branch : <br />
