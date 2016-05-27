@@ -99,6 +99,6 @@ To digitize generated events, one simply needs to cd into userlib and call:
 
 `for i in 'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done `
 
-I have also written a script that allows one to call out to any general analysis script that has been compiled in the userlib.  The caveat here is that the provided only requires a generated event file as input.  These jobs may be submitted via: 
+I have also written a script that allows one to call out to any general analysis script that has been compiled in the userlib.  The caveat here is that the provided macro only requires a generated event file as input.  These jobs may be submitted via: 
 
 `for i in 'seq 0 N'; do python submitAnalyze.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' -m 'YOUR_COMPILED_MACRO'; done `
