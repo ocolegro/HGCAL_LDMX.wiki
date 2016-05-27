@@ -11,7 +11,6 @@
     <https://github.com/settings/ssh>
 
 
-
 #### Git stuff for developers:
 1. Setting up the repository in your area
    * If you at any point plan to upload code to the repository, create your own fork
@@ -83,7 +82,7 @@ repository, you can upload your local changes to your fork's master branch:  <br
 
 
 ## Event Generation:
-To run a N jobs on lxplus with output to a local directory, one may simply call:
+To run a N jobs on a lxplus machine with output to a local directory, one may simply call:
 
 `for i in 'seq 0 N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done`
 
