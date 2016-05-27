@@ -83,33 +83,12 @@ repository, you can upload your local changes to your fork's master branch:  <br
 
 
 ## Running:
-* You can find a 1-slide snapshot of our framework setup here: <br />
-        [https://www.dropbox.com/s/fyyhoiaymsxh9se/framework_flow.pdf?dl=0](https://www.dropbox.com/s/fyyhoiaymsxh9se/framework_flow.pdf?dl=0) <br />
-* The idea behind the framework is to first run on MiniAOD and produce fairly simple
-~flat TTrees which store the relevant information about the event and physics
-objects. To see how this works try out the "TestAnalyzer", an EDAnalyzer located
-in the AnalysisBase/Analyzer package. To run it on a single ttbar MC file (in the 
-MiniAOD data format):  <br />
-	`cd AnalysisBase/Analyzer/test/` <br />
-        `cmsRun runTestAnalyzer.py maxEvents=1000`
-* This will produce a simple ROOT file with a flat TTree called "evttree_numEvent1000.root". The 
-variables which are filled can be explored in the various "Filler" modules defined
-in AnalysisBase/Analyzer. For more details on the configuration used to generate the
-TTree, have a look at <br />
-        `AnalysisBase/Analyzer/plugins/TestAnalyzer.cc`  <br />
-	`AnalysisBase/Analyzer/src/PhysicsAnalyzer.cc`  <br />
-        `AnalysisBase/Analyzer/python/analyzer_configuration_cfi.py`
-* The next step is to run over the flat TTrees and run your desired physics analysis.
-To help with this, there is a "TreeReader" framework setup in the
-`AnalysisTools/TreeReader` and `AnalysisBase/TreeAnalyzer` sub-packages. To try a
-simple demonstration of the functionality: <br />
-	`cd AnalysisMethods/macros`  <br />
-        `root -l -q -b readTreeDemo.C+` <br />
-This doesn't do much, just prints out a bunch of information based on the input TTree.
-For a more "physics" example of what can be done, look at the `processSingleLepton.C`
-macro, which can also be run over the same input TTree:
-        `root -l -q -b 1LepSearchRegions/processSingleLepton.C+` <br />
-and will produce a root file with some histograms in a `run/plots` sub-directory. For
-help with running over multiple TTrees corresponding to different samples, the `README`
-file in the `AnalysisMethods/macros` directory provides instructions to run over
-existing ntuples available on EOS at CERN or at FNAL and produce some plots.
+To run a N jobs on lxplus with output to a local directory, one may simply call:
+
+for i in 'seq N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
+
+To submit to an eos space one needs to replace -o by -e '/store/YOUR_EOS_DIR'
+
+To run over signal one may provide the boolean -s 1.  This option will require the correct path provided via -d to a formatted data file.  The format of this file is [total energy, dir_x,dir_y,dir_z] for the recoiling electrons.
+
+The default option for -m is 1.  This constructs a .1 radiation length W target at adistance of 20 cm from an HGCAL with a fixed 30 degree coverage.
