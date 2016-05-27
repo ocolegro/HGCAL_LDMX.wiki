@@ -82,13 +82,24 @@ repository, you can upload your local changes to your fork's master branch:  <br
 
 
 
-## Running:
+## Event Generation:
 To run a N jobs on lxplus with output to a local directory, one may simply call:
 
-for i in 'seq N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
+for i in 'seq 0 N'; do python submitProd.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
 
 To submit to an eos space one needs to replace -o by -e '/store/YOUR_EOS_DIR'
 
-To run over signal one may provide the boolean -s 1.  This option will require the correct path provided via -d to a formatted data file.  The format of this file is [total energy, dir_x,dir_y,dir_z] for the recoiling electrons.
+The boolean -s defines a signal or background event.  By default this is set to 0 and generates 4 GeV electron background events.   Setting -s to 1 requires that the user provides a correct path to a formatted data file via the -d option.  The format of this file is [total energy, dir_x,dir_y,dir_z] of the recoiling electrons.  Four sample points have been provided in the PFCALEE/data folder.
 
-The default option for -m is 1.  This constructs a .1 radiation length W target at adistance of 20 cm from an HGCAL with a fixed 30 degree coverage.
+The default option for the  -m is 1.  This constructs a .1 radiation length W target at a distance of 20 cm from an HGCAL with a fixed 30 degree coverage.
+
+## Analysis :
+
+Analysis scripts are currently ran out of the folders userlib and analysis.  I originally had some issues making scripts in the analysis folder, so I have temporarily been making my analysis scripts in the userlib folder.
+To digitize generated events, one simply needs to cd into userlib and call:
+
+for i in 'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 ; done
+
+I have also written a script that allows one to call out to any general analysis script that has been compiled in the userlib.  The caveat here is that the provided only requires a generated event file as input.  These jobs may be submitted via: 
+
+for i in 'seq 0 N'; do python submitAnalyze.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 1000 -m 'YOUR_COMPILED_MACRO'; done
