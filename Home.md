@@ -98,7 +98,7 @@ The default option for the  -m is 1.  This constructs a .1 radiation length W ta
 Analysis scripts are currently ran out of the folders userlib and analysis.  I originally had some issues making scripts in the analysis folder, so I have temporarily been making my analysis scripts in the userlib folder.
 To digitize generated events, one simply needs to cd into userlib and call:
 
-`for i in `'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done `
+`for i in 'seq 0 N'; do python submitDigi.py -r ${i} -o 'YOUR_OUTPUT_DIR' -n 'N_EVENTS' ; done `
 
 I have also written a script that allows one to call out to any general analysis script that has been compiled in the userlib.  The caveat here is that the provided only requires a generated event file as input.  These jobs may be submitted via: 
 
